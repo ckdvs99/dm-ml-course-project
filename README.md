@@ -41,14 +41,14 @@ Both models are far from converged after 10 epochs with frozen bases, so this
 is a comparison of early training behaviour, not of final accuracy.
 
 Note: the prose in section IV of the report credits ResNet50 with the higher
-accuracy. The plotted curves above, which come from the same run, show the
+accuracy. The plotted curves above, taken from the report's figures, show the
 opposite.
 
 ## Repository layout
 
 | Path | Contents |
 |---|---|
-| `src/resnet_inception_study.py` | Data preparation, both models, training, evaluation and plots (Google Colab export) |
+| `src/resnet_inception_study.py` | Data preparation, both models, training, evaluation and plots (Google Colab export; the last revision of the code that survives) |
 | `report/comparison-of-deep-cnns-for-vehicle-image-classification.pdf` | The project report |
 | `figures/` | Training curves and the evaluation bar chart |
 
@@ -65,6 +65,11 @@ Drive, so run it in Colab:
    `initialize_directories()` and `main()`.
 3. Open a Colab notebook with a GPU runtime, mount Google Drive, paste the
    script into a cell and run it.
+
+Known issues: the script imports `ngrok` and `psutil` but its `pip install`
+line does not install `ngrok`; `ngrok` is unused, so delete that import. The
+script saves its checkpoint as `best_model.h5`, so it is one revision older
+than the run that produced the figures in the report.
 
 Dependencies are listed in `requirements.txt`. The trained model file and the
 TensorBoard event logs are not in the repository.
