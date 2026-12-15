@@ -22,7 +22,7 @@ starting point under the same training budget.
 - **Models:** ResNet50 and InceptionV3 with ImageNet weights and frozen
   convolutional bases, each with a new global-average-pooling and softmax head.
 - **Training:** Adam (learning rate 0.001 with a step-decay schedule),
-  categorical cross-entropy, 10 epochs, batch size 256, mixed-precision
+  categorical cross-entropy, 10 epochs, batch size 512, mixed-precision
   (`mixed_float16`), early stopping and model checkpointing, TensorBoard logs.
 - **Evaluation:** accuracy and loss on the validation set, plus macro and
   weighted precision, recall and F1.
@@ -31,11 +31,12 @@ starting point under the same training budget.
 
 ![Training and validation curves](figures/training_validation_curves.png)
 
-- InceptionV3 reaches about 23% validation accuracy after 10 epochs and its
-  loss is still falling.
-- ResNet50 stays near 1% accuracy, with an almost flat loss.
-- Macro-averaged precision / recall / F1 reported in the paper are 0.0046 /
-  0.0039 / 0.0035.
+- InceptionV3 reaches 24.6% validation accuracy after 10 epochs (loss 3.27)
+  and its loss is still falling.
+- ResNet50 stays at 1.1% validation accuracy (loss 5.26), with an almost flat
+  loss.
+- Macro-averaged precision / recall / F1 on the test set are 0.0046 / 0.0039 /
+  0.0035, in both the notebook's saved run and the report.
 
 Both models are far from converged after 10 epochs with frozen bases, so this
 is a comparison of early training behaviour, not of final accuracy.
@@ -48,28 +49,27 @@ opposite.
 
 | Path | Contents |
 |---|---|
-| `src/resnet_inception_study.py` | Data preparation, both models, training, evaluation and plots (Google Colab export; the last revision of the code that survives) |
+| `notebooks/resnet_inception_study.ipynb` | Data preparation, both models, training and evaluation. This is the final Colab notebook; its saved run produced the numbers in the report. Outputs are cleared. |
 | `report/comparison-of-deep-cnns-for-vehicle-image-classification.pdf` | The project report |
 | `figures/` | Training curves and the evaluation bar chart |
 
 ## How to run
 
-The script is an export of a Google Colab notebook. It contains notebook-only
-lines (`!pip install ...`, `!nvidia-smi`) and reads the dataset from Google
-Drive, so run it in Colab:
+The notebook was written for Google Colab and reads the dataset from Google
+Drive:
 
 1. Download the Stanford Cars dataset (images and annotations). It is not
    included in this repository.
 2. Put `car_data.zip` in `MyDrive/data/` and the annotation files in
    `MyDrive/data/stanford_cars_dataset_annotations/`, or change the paths in
    `initialize_directories()` and `main()`.
-3. Open a Colab notebook with a GPU runtime, mount Google Drive, paste the
-   script into a cell and run it.
+3. Open the notebook in Colab with a GPU runtime, mount Google Drive and run
+   all cells.
 
-Known issues: the script imports `ngrok` and `psutil` but its `pip install`
-line does not install `ngrok`; `ngrok` is unused, so delete that import. The
-script saves its checkpoint as `best_model.h5`, so it is one revision older
-than the run that produced the figures in the report.
+Known issues: `CustomDataGenerator.load_image` uses `Image.ANTIALIAS`, which
+Pillow 10 removed; use `Image.LANCZOS` on current versions. The notebook
+defines `plot_confusion_matrix` and `evaluate_classification` but never calls
+them. The code has not been re-run for this repository.
 
 Dependencies are listed in `requirements.txt`. The trained model file and the
 TensorBoard event logs are not in the repository.

@@ -9,3 +9,7 @@ matplotlib
 opencv-python
 pillow
 psutil
+seaborn
+tqdm
+tensorboard
+tensorboard-plugin-profile
